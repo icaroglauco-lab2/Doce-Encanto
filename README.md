@@ -1,5 +1,7 @@
 # 🍰 Doce Encanto
 
+Nesta versão do fork, a vitrine lê o catálogo de `front/dados/produtos.json` e oferece detalhes, carrinho e consulta pelo WhatsApp. As seções sobre Railway descrevem a arquitetura original. Veja como [atualizar os produtos, testar e publicar no Cloudflare Pages](docs/catalogo.md).
+
 <p align="center">
   <strong>Os melhores bolos e cupcakes que te encantam! 💗</strong>
 </p>

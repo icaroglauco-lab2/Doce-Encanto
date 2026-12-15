@@ -1,4 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Caacupe+One&family=Climate+Crisis:YEAR@1979&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Isometra&family=Lobster&family=Uncial+Antiqua&display=swap');
+:root {
+    --fonte-titulos: Georgia, "Times New Roman", serif;
+    --fonte-interface: system-ui, sans-serif;
+    --espaco-curto: .5rem;
+    --espaco-controle: .75rem;
+    --espaco-grupo: 1.25rem;
+    --catalogo-tinta: #3b2314;
+    --catalogo-acao: #8b2a45;
+}
 
 * {
     padding: 0px;
@@ -16,12 +24,22 @@ html {
 
 body {
     background-color: white;
+    color: var(--catalogo-tinta);
+    font: 400 1rem/1.5 var(--fonte-interface);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fonte-titulos);
+    line-height: 1.15;
 }
 
 header {
+    box-sizing: border-box;
     border: 1px solid rgb(243, 146, 161);
     width: 100%;
-    height: 200px;
+    min-height: 200px;
 
     display: flex;
     flex-direction: column;
@@ -56,25 +74,27 @@ nav {
     margin-bottom: 10px;
 }
 
-ul {
+nav > ul {
     /* background-color: yellow; */
     width: 100%;
     display: flex;
     flex-wrap: wrap;
     list-style: none;
-    gap: 5px;
+    gap: .125rem;
     flex-direction: column;
     text-align: center;
+    align-items: center;
 }
 
-ul li a {
-    color: black;
-    font-size: 18px;
+nav > ul > li > a {
+    display: block;
+    padding: .25rem .4rem;
+    color: var(--catalogo-tinta);
+    font-size: .95rem;
     text-decoration: none;
-    transition: 0.3s;
 }
 
-ul li a:hover {
+nav > ul > li > a:hover {
     text-decoration: underline;
     color: rgb(216, 39, 65);
 }
@@ -126,24 +146,33 @@ main {
     align-items: center;
 
     flex-direction: column;
-    gap: 5px;
+    gap: var(--espaco-controle);
 
     width: 90%;
 }
 
 .txt-home h1 {
-    font-size: 9vw;
-    color: rgb(228, 123, 139);
+    font-size: clamp(2rem, 7vw, 5.5rem);
+    color: #ab405a;
 }
 
 .txt-home p {
-    /* background-color: red; */
-    width: 90%;
-    font-size: 16px;
+    width: min(100%, 46ch);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.55;
     color: black;
 }
 
+.txt-home p:first-of-type {
+    font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
 #botao-pedido {
+    box-sizing: border-box;
+    text-decoration: none;
+    color: #301321;
     background-color: rgb(228, 123, 139);
 
     width: 50%;
@@ -154,8 +183,7 @@ main {
 
     font-size: 15px;
     cursor: pointer;
-    margin-bottom: 12px;
-    margin-top: 12px;
+    margin-block: var(--espaco-curto) var(--espaco-grupo);
     transition: 0.3s;
 }
 
@@ -168,155 +196,9 @@ main {
 }
 
 
-/* BLOCO COM BOLOS E CUPCAKES */
-#doces {
-    /* background-color: red; */
-    margin: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-}
-
-.input-sabores {
-    /* background-color: blue; */
-    margin-bottom: 10px;
-    margin-top: 5px;
-
-    display: flex;
-    width: 90%;
-
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.input-sabores input {
-    border: 0.1px solid;
-    border-radius: 15px;
-
-    width: 70%;
-    height: 25px;
-    margin: auto;
-    padding: 4px;
-
-    margin-top: 20px;
-    margin-bottom: 10px;
-
-    text-align: center;
-    background-color: rgba(255, 182, 193, 0.474);
-    transition: 0.3s;
-}
-
-.input-sabores input:hover {
-    box-shadow: 1px 0px 20px 0px pink;
-}
-
-.input-sabores button {
-    border: none;
-
-    width: 30%;
-    padding: 5px;
-    border-radius: 9px;
-
-    background-color: rgb(241, 134, 150);
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.input-sabores button:hover {
-    transform: translateY(-2px)
-}
-
-#Nossos-doces {
-    background-color: rgb(243, 146, 161);
-    width: 90%;
-    height: auto;
-    padding: 10px;
-
-    margin: auto;
-    margin-bottom: 50px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 20px;
-
-    border-radius: 1px;
-    gap: 15px;
-}
-
-#Nossos-doces h1 {
-    /* background-color: red; */
-    width: 100%;
-    margin-top: 20px;
-    text-align: center;
-}
-
-.blocoDoces {
-    background-color: white;
-
-    width: 170px;
-    height: 250px;
-    /* padding: px; */
-
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    flex-direction: column;
-
-    border-radius: 20px;
-    margin-bottom: 10px;
-    text-align: center;
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-.blocoDoces img {
-    width: 100%;
-    border-radius: 10px;
-    height: 150px;
-    object-fit: cover;
-    /* margin-bottom: 10px; */
-}
-
-.blocoDoces:hover {
-    transform: translateY(-5px);
-    box-shadow: 0px 1px 10px 8px rgb(229, 109, 129);
-}
-
-.blocoDoces p {
-    color: rgb(252, 110, 131);
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.botaoBlocos {
-    width: 75%;
-    height: 25px;
-    padding: 5px;
-
-    background-color: rgb(252, 110, 131);
-    border: none;
-    border-radius: 15px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    transition: 0.3s;
-}
-
-.botaoBlocos:hover {
-    background-color: rgb(232, 34, 63);
-}
-
 /* ONDE NOS ENCONTRAR */
 #onde-nos-encontrar {
+    box-sizing: border-box;
     background-color: rgb(243, 146, 161);
     border-radius: 10px;
 
@@ -380,6 +262,7 @@ main {
 
 /* SOBRE NOS */
 #Sobre-nos {
+    box-sizing: border-box;
     background-color: rgb(243, 146, 161);
     border-radius: 10px;
     width: 100%;
@@ -412,7 +295,8 @@ main {
 }
 
 .txt-completo-sobre p {
-    font-size: 80%;
+    font-size: clamp(.95rem, 1.25vw, 1.125rem);
+    line-height: 1.6;
     color: black;
 }
 
@@ -438,14 +322,14 @@ footer {
 
 @media (min-width: 600px) {
     header {
-        height: 70px;
+        min-height: 70px;
 
         display: flex;
         justify-content: space-between;
         align-items: center;
 
         flex-direction: row;
-        margin-bottom: 100px;
+        margin-bottom: clamp(2rem, 5vw, 4rem);
     }
 
     header .logo {
@@ -456,12 +340,6 @@ footer {
         flex-direction: row;
         margin: 0px;
         gap: 0px;
-    }
-
-    .input-sabores {
-        /* background-color: blue; */
-        margin-top: 0px;
-        width: 50%;
     }
 
     .logo .foto-logo {
@@ -484,18 +362,14 @@ footer {
         margin: 0;
     }
 
-    ul {
+    nav > ul {
         width: 100%;
         list-style: none;
 
         display: flex;
         flex-direction: row;
 
-        gap: 20px;
-    }
-
-    ul li a {
-        font-size: 16px;
+        gap: clamp(.125rem, 1vw, .85rem);
     }
 
 
@@ -503,15 +377,6 @@ footer {
     #home {
         margin-bottom: 90px;
         flex-direction: row;
-    }
-
-    .txt-home h1 {
-        font-size: 7vw;
-        /* color: lightpink; */
-    }
-
-    .txt-home p {
-        font-size: 2vw;
     }
 
 
@@ -538,35 +403,6 @@ footer {
     .txt-home {
         width: 70%;
     }
-
-    /* BLOCO DOCES */
-
-    #Nossos-doces {
-        width: 100%;
-        margin-bottom: 50px;
-        gap: 10px;
-    }
-
-    .blocoDoces {
-        width: 25%;
-        height: 240px;
-        padding: 15px;
-    }
-
-    .blocoDoces img {
-        height: 170px;
-    }
-
-    .blocoDoces p {
-        font-size: 15px;
-    }
-
-    .botaoBlocos {
-        width: 60%;
-        height: 25px;
-        font-size: 16px;
-    }
-
 
     /* ONDE NOS ENCONTRAR */
     #onde-nos-encontrar {
@@ -628,10 +464,6 @@ footer {
         margin: auto;
     }
 
-    .txt-completo-sobre p {
-        font-size: 20px;
-    }
-
     .img-sobre {
         width: 20%;
     }
@@ -652,15 +484,6 @@ footer {
         flex-direction: row;
     }
 
-    .txt-home h1 {
-        font-size: 7vw;
-        /* color: lightpink; */
-    }
-
-    .txt-home p {
-        font-size: 2vw;
-    }
-
 
     .img-bolo {
         /* border-radius: 10px; */
@@ -679,114 +502,434 @@ footer {
     }
 
 
-    .txt-home h1 {
-        font-size: 6vw;
+
+}
+
+/* Catálogo e detalhes de produtos */
+#Nossos-doces {
+    scroll-margin-top: 1rem;
+    color: var(--catalogo-tinta);
+    background: #f5c3cd;
+    border-radius: 16px;
+    padding: clamp(1rem, 4vw, 3rem);
+    margin: 0 auto 50px;
+}
+
+#Nossos-doces h2 {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: var(--espaco-grupo);
+}
+
+.input-sabores {
+    max-width: 26rem;
+    margin: 0 auto;
+}
+
+.input-sabores label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--espaco-curto);
+}
+
+.busca-controles {
+    display: flex;
+    gap: var(--espaco-curto);
+}
+
+.busca-controles input {
+    min-width: 0;
+    flex: 1;
+    min-height: 44px;
+    padding: .55rem .7rem;
+    border: 1px solid #a46672;
+    border-radius: 8px;
+    background: #fffafa;
+    color: inherit;
+    font: inherit;
+}
+
+.busca-controles input::placeholder {
+    color: #77505b;
+}
+
+.catalogo-feedback {
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-controle);
+    text-align: center;
+    margin-block: 1rem;
+}
+
+.conta-menu {
+    position: relative;
+    text-align: left;
+}
+
+.conta-menu summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: .625rem var(--espaco-controle);
+    color: #75233b;
+    background: #f9e6e9;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 650;
+}
+
+.conta-opcoes {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: calc(100% + .375rem);
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    min-width: 12rem;
+    padding: var(--espaco-curto);
+    border: 1px solid #e3bac3;
+    border-radius: 10px;
+    background: #fffdfb;
+}
+
+.conta-opcoes button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: var(--espaco-curto) var(--espaco-controle);
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #75233b;
+    text-align: left;
+    font: 600 .95rem/1.3 var(--fonte-interface);
+    cursor: pointer;
+}
+
+.conta-opcoes button:hover {
+    background: #f9e6e9;
+}
+
+#conta-identificacao {
+    padding: var(--espaco-curto) var(--espaco-controle);
+    border-bottom: 1px solid #edced4;
+    color: #6d4650;
+    font-size: .875rem;
+}
+
+.painel-conteudo {
+    display: grid;
+    gap: var(--espaco-grupo);
+    padding: clamp(1.125rem, 4vw, 2rem);
+}
+
+.painel-conteudo h2 {
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+}
+
+.painel-conteudo form,
+#conta-formulario {
+    display: grid;
+    gap: var(--espaco-controle);
+}
+
+#conta-formulario label {
+    font-weight: 650;
+}
+
+#conta-numero {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 44px;
+    padding: .55rem var(--espaco-controle);
+    border: 1px solid #ad7582;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+#conta-numero::placeholder {
+    color: #77505b;
+}
+
+#conta-ajuda,
+#conta-erro {
+    color: #6d4650;
+    font-size: .875rem;
+}
+
+#conta-erro {
+    color: #8b2a45;
+}
+
+#conta-erro:empty,
+.carrinho-itens:empty {
+    display: none;
+}
+
+#conta-numero[aria-invalid="true"] {
+    border-color: #8b2a45;
+}
+
+.carrinho-itens {
+    display: grid;
+    gap: 0;
+    text-align: left;
+    list-style: none;
+}
+
+.carrinho-itens li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding-block: .65rem;
+    border-top: 1px solid #edced4;
+}
+
+.carrinho-itens li > span {
+    flex: 1 0 9rem;
+    overflow-wrap: anywhere;
+}
+
+.carrinho-itens input {
+    box-sizing: border-box;
+    width: 4rem;
+    min-height: 44px;
+    padding-inline: .4rem;
+    border: 1px solid #ad7582;
+    border-radius: 8px;
+    color: inherit;
+    font: inherit;
+}
+
+.carrinho-rodape {
+    display: grid;
+    gap: var(--espaco-controle);
+}
+
+.catalogo-feedback p:empty {
+    margin: 0;
+}
+
+.lista-doces {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: clamp(.85rem, 2vw, 1.5rem);
+}
+
+.blocoDoces {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fffdfb;
+}
+
+.produto-midia {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #f9e6e9;
+    color: #70414f;
+    font: .875rem var(--fonte-interface);
+}
+
+.produto-midia img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.cartao-conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.cartao-conteudo h3,
+#produto-sabor {
+    text-transform: capitalize;
+    line-height: 1.1;
+}
+
+.cartao-conteudo h3 {
+    font-size: 1.5rem;
+}
+
+.cartao-categoria,
+#produto-categoria {
+    font: .9rem var(--fonte-interface);
+    color: #6d4650;
+}
+
+.produto-preco {
+    font: 650 1.05rem var(--fonte-interface);
+    font-variant-numeric: tabular-nums;
+}
+
+.cartao-conteudo .produto-preco {
+    margin-top: auto;
+    padding-top: .4rem;
+}
+
+.cartao-conteudo .produto-acao {
+    margin-top: .55rem;
+    align-self: stretch;
+}
+
+.produto-acao,
+.produto-fechar,
+.busca-controles button,
+#catalogo-recuperar {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: .55rem .85rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--catalogo-acao);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    font: 600 .95rem/1.35 var(--fonte-interface);
+    cursor: pointer;
+}
+
+.produto-acao:hover,
+.busca-controles button:hover,
+#catalogo-recuperar:hover {
+    background: #6e2035;
+}
+
+#Nossos-doces :focus-visible,
+.conta-menu :focus-visible,
+dialog :focus-visible,
+#botao-pedido:focus-visible {
+    outline: 2px solid #6e2035;
+    outline-offset: 3px;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+:is(#produto-detalhes, #conta-dialogo, #carrinho) {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: min(calc(100% - 1.5rem), 42rem);
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    border: 0;
+    padding: 0;
+    border-radius: 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #fffdfb;
+    color: #3b2314;
+    box-shadow: 0 18px 55px #32182245;
+}
+
+:is(#conta-dialogo, #carrinho) {
+    width: min(calc(100% - 1.5rem), 33rem);
+}
+
+#conta-dialogo {
+    width: min(calc(100% - 1.5rem), 25rem);
+}
+
+:is(#produto-detalhes, #conta-dialogo, #carrinho)::backdrop {
+    background: #26131dcc;
+}
+
+.produto-detalhes-layout {
+    display: grid;
+}
+
+.produto-detalhes-layout .produto-midia {
+    aspect-ratio: 16 / 10;
+}
+
+.produto-detalhes-conteudo {
+    display: grid;
+    align-content: center;
+    gap: .55rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#produto-sabor {
+    font-size: clamp(1.9rem, 5vw, 2.75rem);
+}
+
+.produto-acoes {
+    display: grid;
+    gap: .65rem;
+    margin-top: .65rem;
+}
+
+.produto-acoes .produto-acao,
+.produto-fechar {
+    width: 100%;
+}
+
+#produto-whatsapp {
+    background: #f9e6e9;
+    color: #75233b;
+}
+
+#produto-whatsapp:hover {
+    background: #f4d5dc;
+}
+
+.produto-fechar {
+    background: transparent;
+    border-color: #ad7582;
+    color: #75233b;
+}
+
+.produto-fechar:hover {
+    background: #f9e6e9;
+}
+
+#produto-contato-indisponivel,
+#produto-carrinho-status,
+#carrinho-contato-indisponivel {
+    color: #6d4650;
+    font: .9rem/1.45 var(--fonte-interface);
+}
+
+#produto-carrinho-status:empty {
+    margin-block-end: -.65rem;
+}
+
+#Nossos-doces [hidden],
+.conta-menu [hidden],
+dialog [hidden] {
+    display: none;
+}
+
+@media (min-width: 600px) {
+    .produto-detalhes-layout {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .input-sabores {
-        /* background-color: blue; */
-        margin-top: 0px;
-        width: 40%;
+    .produto-detalhes-layout .produto-midia {
+        height: 100%;
+        min-height: 19rem;
+        aspect-ratio: auto;
     }
-
-    /* .blocoDoces {
-        width: 15%;
-        height: 240px;
-        padding: 15px;
-    } */
-
-
-    /* BLOCO DOCES */
-
-    #Nossos-doces {
-        width: 90%;
-        max-width: 1200px;
-        margin: 0 auto 50px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 32px;
-    }
-
-    #Nossos-doces h1 {
-        width: 100%;
-        text-align: center;
-        font-size: 42px;
-        margin-bottom: 10px;
-        color: #3b2314;
-        /* Tom chocolate escuro */
-    }
-
-    .blocoDoces {
-        width: calc(33.333% - 22px);
-        min-width: 260px;
-        min-height: 390px;
-        background-color: #ffffff;
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 8px 24px rgba(59, 35, 20, 0.08);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .blocoDoces:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 14px 30px rgba(59, 35, 20, 0.14);
-    }
-
-    .blocoDoces img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-        /* Evita que a foto do bolo fique esticada ou amassada */
-        display: block;
-    }
-
-    .blocoDoces p {
-        margin: 18px 16px 20px;
-        font-size: 20px;
-        line-height: 1.35;
-        text-align: center;
-        color: #4a2e1b;
-        font-weight: 600;
-    }
-
-    .botaoBlocos {
-        width: 75%;
-        height: 45px;
-        margin: 0 auto 22px;
-        border: none;
-        border-radius: 999px;
-        background-color: rgb(224, 142, 155);
-        /* Tom caramelo / terracota */
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .botaoBlocos:hover {
-        background-color: rgb(211, 107, 124);
-        transform: scale(1.02);
-    }
-
-    /* Responsividade para tablets e celulares
-    @media (max-width: 900px) {
-        .blocoDoces {
-            width: calc(50% - 16px);
-        }
-    }
-
-    @media (max-width: 600px) {
-        #Nossos-doces h1 {
-            font-size: 32px;
-        }
-
-        .blocoDoces {
-            width: 100%;
-        }
-    } */
 }

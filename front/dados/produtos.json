@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "sabor": "morango",
+    "categoria": "bolo",
+    "preco": "59.99",
+    "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfb16yd8EcF1St0pT2fG7QAVHk5xHJynEAdWDFh7m0d-_Cb570SUnKzos&s=10"
+  },
+  {
+    "id": 2,
+    "sabor": "chocolate",
+    "categoria": "cupcake",
+    "preco": "9.99",
+    "imagem": "https://s2-receitas.glbimg.com/qnGmSYvyFRY6VZUt8rCESvKtKps=/0x0:600x538/984x0/smart/filters:strip_icc()/s.glbimg.com/po/rc/media/2014/06/11/18_45_10_844_ultimate_chocolate_cupcakes_1_600.jpg"
+  },
+  {
+    "id": 3,
+    "sabor": "chocolate",
+    "categoria": "bolo",
+    "preco": "60.00",
+    "imagem": "https://www.oetker.com.br/assets/recipes/assets/a81bc035eb7f407faaa2c93e04edaf78/750x910/bolo-de-aniversario-de-chocolate.jpg"
+  },
+  {
+    "id": 4,
+    "sabor": "sensasao",
+    "categoria": "cupcake",
+    "preco": "12.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 5,
+    "sabor": "ameixa",
+    "categoria": "bolo",
+    "preco": "54.40",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 6,
+    "sabor": "limao e morango",
+    "categoria": "bolo",
+    "preco": "44.60",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 7,
+    "sabor": "cereja",
+    "categoria": "cupcake",
+    "preco": "8.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 8,
+    "sabor": "chocolate",
+    "categoria": "cupcake",
+    "preco": "10.00",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 9,
+    "sabor": "blueberry",
+    "categoria": "cupcake",
+    "preco": "9.80",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 10,
+    "sabor": "coco",
+    "categoria": "bolo",
+    "preco": "55.60",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 11,
+    "sabor": "baunilha com morango",
+    "categoria": "bolo",
+    "preco": "62.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 12,
+    "sabor": "cenoura com chocolate",
+    "categoria": "bolo",
+    "preco": "58.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 13,
+    "sabor": "red velvet",
+    "categoria": "bolo",
+    "preco": "65.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 14,
+    "sabor": "maracujá",
+    "categoria": "bolo",
+    "preco": "57.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 15,
+    "sabor": "brigadeiro",
+    "categoria": "bolo",
+    "preco": "69.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 16,
+    "sabor": "doce de leite",
+    "categoria": "bolo",
+    "preco": "61.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 17,
+    "sabor": "prestígio",
+    "categoria": "bolo",
+    "preco": "63.90",
+    "imagem": "https://arcolor.com.br"
+  },
+  {
+    "id": 18,
+    "sabor": "limão",
+    "categoria": "bolo",
+    "preco": "59.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 19,
+    "sabor": "ninho com morango",
+    "categoria": "bolo",
+    "preco": "67.50",
+    "imagem": "https://gstatic.com"
+  },
+  {
+    "id": 20,
+    "sabor": "frutas vermelhas",
+    "categoria": "bolo",
+    "preco": "64.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 21,
+    "sabor": "baunilha",
+    "categoria": "cupcake",
+    "preco": "11.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 22,
+    "sabor": "red velvet",
+    "categoria": "cupcake",
+    "preco": "13.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 23,
+    "sabor": "morango",
+    "categoria": "cupcake",
+    "preco": "10.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 24,
+    "sabor": "ninho",
+    "categoria": "cupcake",
+    "preco": "12.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 25,
+    "sabor": "baunilha com chocolate",
+    "categoria": "cupcake",
+    "preco": "9.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 26,
+    "sabor": "caramelo",
+    "categoria": "cupcake",
+    "preco": "14.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 27,
+    "sabor": "limão",
+    "categoria": "cupcake",
+    "preco": "11.90",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 28,
+    "sabor": "maracujá",
+    "categoria": "cupcake",
+    "preco": "13.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 29,
+    "sabor": "coco",
+    "categoria": "cupcake",
+    "preco": "10.50",
+    "imagem": "https://unsplash.com"
+  },
+  {
+    "id": 30,
+    "sabor": "brigadeiro",
+    "categoria": "cupcake",
+    "preco": "14.90",
+    "imagem": "https://unsplash.com"
+  }
+]
