@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="whatsapp-number" content="">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="img/522f53a0-ad83-44af-b902-14034be388bb.png" type="image/x-icon">
     <title>Doce Encanto</title>
@@ -33,21 +34,39 @@
                 <h1>Doce Encanto</h1>
                 <p>Os melhores bolos e cupcakes que te <span>encantam.</span></p>
                 <p>Bolos confeitados, cupcakes e doces especiais preparados com ingredientes selecionados para tornar sua celebração inesquecível.</p>
-                <button type="button" id="botao-pedido">Faça sua encomenda</button>
+                <a id="botao-pedido" href="#Nossos-doces">Faça sua encomenda</a>
             </div>
             <div class="img-bolo">
                 <img src="img/bolo.jpg" alt="bolo de morango">
             </div>
         </section>
 
-        <section id="doces">
+        <section id="Nossos-doces" aria-labelledby="titulo-catalogo">
+            <h2 id="titulo-catalogo">Nossos Produtos</h2>
             <form class="input-sabores">
-                <input type="text" id="filtro" placeholder="pesquise pelo sabor">
-                <button type="button" id="buscar">Buscar</button>
+                <label for="filtro">Busque pelo sabor</label>
+                <div class="busca-controles">
+                    <input type="search" id="filtro" name="sabor" placeholder="Ex.: chocolate">
+                    <button type="submit">Buscar</button>
+                </div>
             </form>
-            <section id="Nossos-doces">
-                  <h1>Nossos Produtos</h1>
-            </section>
+            <details id="carrinho" class="carrinho">
+                <summary id="carrinho-resumo">Carrinho (0)</summary>
+                <div class="carrinho-conteudo">
+                    <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+                    <ul id="carrinho-itens" class="carrinho-itens"></ul>
+                    <div id="carrinho-rodape" class="carrinho-rodape" hidden>
+                        <p id="carrinho-subtotal" class="produto-preco"></p>
+                        <a id="carrinho-whatsapp" class="produto-acao" target="_blank" rel="noopener noreferrer" hidden>Consultar carrinho pelo WhatsApp</a>
+                        <p id="carrinho-contato-indisponivel">Consulta pelo WhatsApp indisponível no momento.</p>
+                    </div>
+                </div>
+            </details>
+            <div class="catalogo-feedback">
+                <p id="catalogo-status" role="status" tabindex="-1"></p>
+                <button type="button" id="catalogo-recuperar" hidden></button>
+            </div>
+            <div id="lista-doces" class="lista-doces"></div>
         </section>
 
         <section id="onde-nos-encontrar">
@@ -93,9 +112,26 @@
         <p>Projeto elaborado por Bruna Lopes.</p>
     </footer>
 
-    <!-- <script src="script.js"></script> -->
+    <dialog id="produto-detalhes" aria-labelledby="produto-sabor">
+        <div class="produto-detalhes-layout">
+            <div id="produto-imagem"></div>
+            <div class="produto-detalhes-conteudo">
+                <h2 id="produto-sabor"></h2>
+                <p id="produto-categoria"></p>
+                <p id="produto-preco" class="produto-preco"></p>
+                <div class="produto-acoes">
+                    <button type="button" id="produto-adicionar" class="produto-acao">Adicionar ao carrinho</button>
+                    <p id="produto-carrinho-status" role="status"></p>
+                    <a id="produto-whatsapp" class="produto-acao" target="_blank" rel="noopener noreferrer" hidden>Consultar pelo WhatsApp</a>
+                    <p id="produto-contato-indisponivel">Consulta pelo WhatsApp indisponível no momento.</p>
+                    <form method="dialog">
+                        <button type="submit" class="produto-fechar" autofocus>Fechar detalhes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </dialog>
     <script type="module" src="script.js"></script>
-    <script type="module" src="buscaritens/buscar.js"></script>
 
 </body>
 
