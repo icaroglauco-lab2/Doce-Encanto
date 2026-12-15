@@ -24,6 +24,19 @@
                 <li><a href="#Nossos-doces">Nossos Doces</a></li>
                 <li><a href="#onde-nos-encontrar">Onde nós encontrar</a></li>
                 <li><a href="#Sobre-nos">Sobre nós</a></li>
+                <li>
+                    <details id="conta-menu" class="conta-menu">
+                        <summary id="conta-resumo">Minha conta</summary>
+                        <div class="conta-opcoes">
+                            <button type="button" id="conta-entrar">Entrar com WhatsApp</button>
+                            <div id="conta-perfil" hidden>
+                                <p id="conta-identificacao"></p>
+                                <button type="button" id="carrinho-resumo">Carrinho (0)</button>
+                                <button type="button" id="conta-sair">Sair</button>
+                            </div>
+                        </div>
+                    </details>
+                </li>
             </ul>
         </nav>
     </header>
@@ -50,18 +63,6 @@
                     <button type="submit">Buscar</button>
                 </div>
             </form>
-            <details id="carrinho" class="carrinho">
-                <summary id="carrinho-resumo">Carrinho (0)</summary>
-                <div class="carrinho-conteudo">
-                    <p id="carrinho-vazio">Seu carrinho está vazio.</p>
-                    <ul id="carrinho-itens" class="carrinho-itens"></ul>
-                    <div id="carrinho-rodape" class="carrinho-rodape" hidden>
-                        <p id="carrinho-subtotal" class="produto-preco"></p>
-                        <a id="carrinho-whatsapp" class="produto-acao" target="_blank" rel="noopener noreferrer" hidden>Consultar carrinho pelo WhatsApp</a>
-                        <p id="carrinho-contato-indisponivel">Consulta pelo WhatsApp indisponível no momento.</p>
-                    </div>
-                </div>
-            </details>
             <div class="catalogo-feedback">
                 <p id="catalogo-status" role="status" tabindex="-1"></p>
                 <button type="button" id="catalogo-recuperar" hidden></button>
@@ -129,6 +130,36 @@
                     </form>
                 </div>
             </div>
+        </div>
+    </dialog>
+    <dialog id="conta-dialogo" aria-labelledby="conta-titulo">
+        <div class="painel-conteudo">
+            <h2 id="conta-titulo">Acesse seu carrinho</h2>
+            <form id="conta-formulario" novalidate>
+                <label for="conta-numero">Número do WhatsApp com DDD</label>
+                <input id="conta-numero" type="tel" autocomplete="tel" placeholder="(11) 91234-5678" aria-describedby="conta-ajuda conta-erro" required autofocus>
+                <p id="conta-ajuda">Seu número identifica o carrinho neste navegador.</p>
+                <p id="conta-erro" role="alert"></p>
+                <button type="submit" class="produto-acao">Continuar</button>
+            </form>
+            <form method="dialog">
+                <button type="submit" class="produto-fechar">Cancelar</button>
+            </form>
+        </div>
+    </dialog>
+    <dialog id="carrinho" aria-labelledby="carrinho-titulo">
+        <div class="painel-conteudo">
+            <h2 id="carrinho-titulo">Meu carrinho</h2>
+            <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+            <ul id="carrinho-itens" class="carrinho-itens"></ul>
+            <div id="carrinho-rodape" class="carrinho-rodape" hidden>
+                <p id="carrinho-subtotal" class="produto-preco"></p>
+                <a id="carrinho-whatsapp" class="produto-acao" target="_blank" rel="noopener noreferrer" hidden>Consultar carrinho pelo WhatsApp</a>
+                <p id="carrinho-contato-indisponivel">Consulta pelo WhatsApp indisponível no momento.</p>
+            </div>
+            <form method="dialog">
+                <button type="submit" id="carrinho-fechar" class="produto-fechar" autofocus>Fechar carrinho</button>
+            </form>
         </div>
     </dialog>
     <script type="module" src="script.js"></script>

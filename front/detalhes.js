@@ -1,6 +1,7 @@
 import { criarImagem, formatarPreco, rotuloCategoria } from "./criarcards/cards.js";
 import { adicionarProduto } from "./carrinho.js";
 import { configurarConsulta } from "./contato.js";
+import { comPerfil } from "./conta.js";
 
 const dialogo = document.getElementById("produto-detalhes");
 const imagem = document.getElementById("produto-imagem");
@@ -29,9 +30,9 @@ export function abrirDetalhes(doce, botao) {
         : `Olá! Gostaria de consultar a disponibilidade de ${produto}.`;
     configurarConsulta(contato, indisponivel, mensagem);
     carrinhoStatus.textContent = "";
-    adicionar.onclick = () => {
+    adicionar.onclick = () => comPerfil(() => {
         carrinhoStatus.textContent = adicionarProduto(doce);
-    };
+    });
 
     acionador = botao;
     dialogo.showModal();

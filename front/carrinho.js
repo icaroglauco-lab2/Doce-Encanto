@@ -1,7 +1,8 @@
 import { formatarPreco, lerPreco, rotuloCategoria } from "./criarcards/cards.js";
 import { configurarConsulta } from "./contato.js";
 
-const chave = "doce-encanto:carrinho";
+const chaveAntiga = "doce-encanto:carrinho";
+const dialogo = document.getElementById("carrinho");
 const resumo = document.getElementById("carrinho-resumo");
 const lista = document.getElementById("carrinho-itens");
 const vazio = document.getElementById("carrinho-vazio");
@@ -9,27 +10,68 @@ const rodape = document.getElementById("carrinho-rodape");
 const subtotal = document.getElementById("carrinho-subtotal");
 const contato = document.getElementById("carrinho-whatsapp");
 const indisponivel = document.getElementById("carrinho-contato-indisponivel");
-const itens = lerItens();
+const carrinhosDaAba = new Map();
+let numeroAtivo = "";
+let itens = new Map();
 let produtosPorId = new Map();
 
-function lerItens() {
+function lerItens(chave) {
     try {
-        const dados = JSON.parse(localStorage.getItem(chave)) ?? {};
+        const dados = JSON.parse(localStorage.getItem(chave));
+        if (!dados || typeof dados !== "object" || Array.isArray(dados)) return null;
         return new Map(Object.entries(dados).filter(([, quantidade]) =>
             Number.isInteger(quantidade) && quantidade > 0 && quantidade <= 99
         ));
     } catch {
-        return new Map();
+        return null;
     }
 }
 
 function salvarItens() {
+    carrinhosDaAba.set(numeroAtivo, itens);
     try {
-        localStorage.setItem(chave, JSON.stringify(Object.fromEntries(itens)));
+        localStorage.setItem(`${chaveAntiga}:${numeroAtivo}`, JSON.stringify(Object.fromEntries(itens)));
+        return true;
     } catch {
-        // O carrinho continua funcionando na aba quando o armazenamento está indisponível.
+        return false;
     }
 }
+
+export function selecionarCarrinho(numero) {
+    if (numero === numeroAtivo) return;
+    numeroAtivo = numero;
+    if (!numero) {
+        itens = new Map();
+        if (dialogo.open) dialogo.close();
+    } else {
+        const salvo = lerItens(`${chaveAntiga}:${numero}`) ?? carrinhosDaAba.get(numero);
+        const legado = salvo ? null : lerItens(chaveAntiga);
+        itens = salvo ?? legado ?? new Map();
+        if (legado?.size && salvarItens()) {
+            try {
+                localStorage.removeItem(chaveAntiga);
+            } catch {
+                // A cópia por número já foi gravada.
+            }
+        }
+    }
+    renderizarCarrinho();
+}
+
+export function abrirCarrinho() {
+    if (numeroAtivo && !dialogo.open) {
+        dialogo.showModal();
+        dialogo.scrollTop = 0;
+    }
+}
+
+window.addEventListener("storage", (evento) => {
+    if (numeroAtivo && evento.key === `${chaveAntiga}:${numeroAtivo}`) {
+        itens = lerItens(evento.key) ?? new Map();
+        carrinhosDaAba.set(numeroAtivo, itens);
+        renderizarCarrinho();
+    }
+});
 
 export function atualizarProdutos(produtos) {
     produtosPorId = new Map(produtos.map((produto) => [String(produto.id), produto]));
@@ -84,7 +126,7 @@ function renderizarCarrinho() {
             itens.delete(id);
             salvarItens();
             renderizarCarrinho();
-            resumo.focus({ preventScroll: true });
+            document.getElementById("carrinho-fechar").focus({ preventScroll: true });
         });
 
         linha.append(descricao, quantidadeInput, remover);
